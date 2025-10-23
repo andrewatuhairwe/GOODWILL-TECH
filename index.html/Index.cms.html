@@ -1,0 +1,2190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GOODWILL TECH</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --success: #2ecc71;
+            --warning: #f39c12;
+            --danger: #e74c3c;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            display: flex;
+            min-height: 100vh;
+        }
+        
+        /* Sidebar Styles */
+        .sidebar {
+            width: 250px;
+            background: var(--primary);
+            color: white;
+            transition: all 0.3s;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+            z-index: 1000;
+        }
+        
+        .sidebar-header {
+            padding: 20px;
+            background: var(--dark);
+            text-align: center;
+        }
+        
+        .sidebar-header h2 {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
+        
+        .sidebar-header p {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+        
+        .sidebar-menu {
+            padding: 15px 0;
+        }
+        
+        .sidebar-menu ul {
+            list-style: none;
+        }
+        
+        .sidebar-menu li {
+            padding: 12px 20px;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            cursor: pointer;
+        }
+        
+        .sidebar-menu li a {
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+        
+        .sidebar-menu li a i {
+            margin-right: 10px;
+            width: 20px;
+            text-align: center;
+        }
+        
+        .sidebar-menu li.active {
+            background: rgba(255,255,255,0.1);
+            border-left: 4px solid var(--secondary);
+        }
+        
+        .sidebar-menu li:hover {
+            background: rgba(255,255,255,0.1);
+        }
+        
+        /* Main Content Styles */
+        .main-content {
+            flex: 1;
+            margin-left: 250px;
+            padding: 20px;
+            transition: all 0.3s;
+        }
+        
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #ddd;
+            margin-bottom: 20px;
+        }
+        
+        .header h1 {
+            font-size: 1.8rem;
+            color: var(--primary);
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+        }
+        
+        .user-info img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            margin-right: 10px;
+        }
+        
+        /* Dashboard Cards */
+        .dashboard-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            padding: 20px;
+            transition: transform 0.3s;
+            cursor: pointer;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .card-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: white;
+        }
+        
+        .card-icon.members {
+            background: var(--secondary);
+        }
+        
+        .card-icon.donors {
+            background: var(--success);
+        }
+        
+        .card-icon.events {
+            background: var(--warning);
+        }
+        
+        .card-icon.groups {
+            background: var(--danger);
+        }
+        
+        .card-icon.finance {
+            background: #9b59b6;
+        }
+        
+        .card-icon.children {
+            background: #1abc9c;
+        }
+        
+        .card-icon.pastor {
+            background: #34495e;
+        }
+        
+        .card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+        
+        .card p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        /* Table Styles */
+        .table-container {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            overflow: hidden;
+            margin-bottom: 30px;
+        }
+        
+        .table-header {
+            padding: 15px 20px;
+            background: var(--primary);
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .table-header h3 {
+            font-size: 1.2rem;
+        }
+        
+        .btn {
+            padding: 8px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary {
+            background: var(--secondary);
+            color: white;
+        }
+        
+        .btn-success {
+            background: var(--success);
+            color: white;
+        }
+        
+        .btn-danger {
+            background: var(--danger);
+            color: white;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+        
+        th {
+            background: #f8f9fa;
+            font-weight: 600;
+        }
+        
+        tr:hover {
+            background: #f8f9fa;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 5px;
+        }
+        
+        .action-btn {
+            padding: 5px 10px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.8rem;
+        }
+        
+        .edit-btn {
+            background: var(--warning);
+            color: white;
+        }
+        
+        .delete-btn {
+            background: var(--danger);
+            color: white;
+        }
+        
+        /* Forms */
+        .form-container {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+        
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            background: white;
+            border-radius: 8px;
+            width: 500px;
+            max-width: 90%;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .modal-header h3 {
+            color: var(--primary);
+        }
+        
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #666;
+        }
+        
+        /* Login Page */
+        .login-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1518837695005-2083093ee35b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1920&q=80') no-repeat center center fixed;
+            background-size: cover;
+            position: relative;
+        }
+        
+        .login-box {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            width: 400px;
+            padding: 30px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .login-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .login-header h2 {
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+        
+        .login-header p {
+            color: #666;
+        }
+        
+        .login-footer {
+            text-align: center;
+            margin-top: 20px;
+            color: #666;
+        }
+        
+        .church-logo {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .church-logo i {
+            font-size: 3rem;
+            color: var(--primary);
+        }
+        
+        /* Section Management */
+        .section {
+            display: none;
+        }
+        
+        .section.active {
+            display: block;
+        }
+        
+        /* Finance Cards */
+        .finance-summary {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .finance-card {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            padding: 15px;
+            text-align: center;
+        }
+        
+        .finance-card h4 {
+            font-size: 1rem;
+            margin-bottom: 10px;
+            color: #666;
+        }
+        
+        .finance-card .amount {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary);
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 70px;
+                text-align: center;
+            }
+            
+            .sidebar-header h2, .sidebar-menu li a span {
+                display: none;
+            }
+            
+            .sidebar-menu li a i {
+                margin-right: 0;
+                font-size: 1.2rem;
+            }
+            
+            .main-content {
+                margin-left: 70px;
+            }
+            
+            .dashboard-cards {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Page -->
+    <div id="loginPage" class="login-container">
+        <div class="login-box">
+            <div class="church-logo">
+                <i class="fas fa-church"></i>
+            </div>
+            <div class="login-header">
+                <h2>GOODWILL TECH</h2>
+                <p>Church Management System</p>
+            </div>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" class="form-control" placeholder="Enter admin username" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" class="form-control" placeholder="Enter admin password" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Login</button>
+            </form>
+            <div class="login-footer">
+                <p>Default: admin / church123</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Application -->
+    <div id="app" class="container" style="display: none;">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <h2>Church MS</h2>
+                <p>Admin Panel</p>
+            </div>
+            <div class="sidebar-menu">
+                <ul>
+                    <li class="active" data-section="dashboard"><a href="#"><i class="fas fa-tachometer-alt"></i> <span>Dashboard</span></a></li>
+                    <li data-section="members"><a href="#"><i class="fas fa-users"></i> <span>Members</span></a></li>
+                    <li data-section="newMembers"><a href="#"><i class="fas fa-user-plus"></i> <span>New Members</span></a></li>
+                    <li data-section="events"><a href="#"><i class="fas fa-calendar-alt"></i> <span>Events</span></a></li>
+                    <li data-section="groups"><a href="#"><i class="fas fa-user-friends"></i> <span>Groups</span></a></li>
+                    <li data-section="donors"><a href="#"><i class="fas fa-hand-holding-usd"></i> <span>Donors</span></a></li>
+                    <li data-section="finance"><a href="#"><i class="fas fa-money-bill-wave"></i> <span>Finance</span></a></li>
+                    <li data-section="children"><a href="#"><i class="fas fa-child"></i> <span>Children's Church</span></a></li>
+                    <li data-section="pastor"><a href="#"><i class="fas fa-user-tie"></i> <span>Pastor Profile</span></a></li>
+                    <li><a href="#" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> <span>Logout</span></a></li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Dashboard Section -->
+            <div id="dashboard" class="section active">
+                <div class="header">
+                    <h1>Dashboard</h1>
+                    <div class="user-info">
+                        <img src="https://i.pravatar.cc/150?img=32" alt="User">
+                        <div>
+                            <h4>Church Admin</h4>
+                            <p>Administrator</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dashboard Cards -->
+                <div class="dashboard-cards">
+                    <div class="card" data-section="members">
+                        <div class="card-header">
+                            <div class="card-icon members">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div>
+                                <h3 id="totalMembers">0</h3>
+                                <p>Total Members</p>
+                            </div>
+                        </div>
+                        <p>Manage church members</p>
+                    </div>
+                    
+                    <div class="card" data-section="donors">
+                        <div class="card-header">
+                            <div class="card-icon donors">
+                                <i class="fas fa-hand-holding-usd"></i>
+                            </div>
+                            <div>
+                                <h3 id="totalDonors">0</h3>
+                                <p>Total Donors</p>
+                            </div>
+                        </div>
+                        <p>Manage church donors</p>
+                    </div>
+                    
+                    <div class="card" data-section="events">
+                        <div class="card-header">
+                            <div class="card-icon events">
+                                <i class="fas fa-calendar-alt"></i>
+                            </div>
+                            <div>
+                                <h3 id="totalEvents">0</h3>
+                                <p>Upcoming Events</p>
+                            </div>
+                        </div>
+                        <p>Manage church events</p>
+                    </div>
+                    
+                    <div class="card" data-section="groups">
+                        <div class="card-header">
+                            <div class="card-icon groups">
+                                <i class="fas fa-user-friends"></i>
+                            </div>
+                            <div>
+                                <h3 id="totalGroups">3</h3>
+                                <p>Church Groups</p>
+                            </div>
+                        </div>
+                        <p>Youth, Married, Singles</p>
+                    </div>
+                    
+                    <div class="card" data-section="finance">
+                        <div class="card-header">
+                            <div class="card-icon finance">
+                                <i class="fas fa-money-bill-wave"></i>
+                            </div>
+                            <div>
+                                <h3 id="totalFinance">$0</h3>
+                                <p>Church Finances</p>
+                            </div>
+                        </div>
+                        <p>Manage tithes and offerings</p>
+                    </div>
+                    
+                    <div class="card" data-section="children">
+                        <div class="card-header">
+                            <div class="card-icon children">
+                                <i class="fas fa-child"></i>
+                            </div>
+                            <div>
+                                <h3 id="totalChildren">0</h3>
+                                <p>Children's Church</p>
+                            </div>
+                        </div>
+                        <p>Manage children registrations</p>
+                    </div>
+                </div>
+
+                <!-- Recent Members Table -->
+                <div class="table-container">
+                    <div class="table-header">
+                        <h3>Recent Members</h3>
+                        <button class="btn btn-primary" id="addMemberBtn">Add New Member</button>
+                    </div>
+                    <table id="membersTable">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>Join Date</th>
+                                <th>Group</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="membersTableBody">
+                            <!-- Members will be populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Upcoming Events Table -->
+                <div class="table-container">
+                    <div class="table-header">
+                        <h3>Upcoming Events</h3>
+                        <button class="btn btn-primary" id="addEventBtn">Add New Event</button>
+                    </div>
+                    <table id="eventsTable">
+                        <thead>
+                            <tr>
+                                <th>Event Name</th>
+                                <th>Date</th>
+                                <th>Time</th>
+                                <th>Location</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="eventsTableBody">
+                            <!-- Events will be populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Members Section -->
+            <div id="members" class="section">
+                <div class="header">
+                    <h1>Member Management</h1>
+                    <button class="btn btn-primary" id="addMemberBtn2">Add New Member</button>
+                </div>
+                
+                <div class="table-container">
+                    <div class="table-header">
+                        <h3>All Members</h3>
+                        <div>
+                            <input type="text" id="memberSearch" class="form-control" placeholder="Search members..." style="width: 200px; display: inline-block;">
+                        </div>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>Join Date</th>
+                                <th>Group</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="allMembersTableBody">
+                            <!-- All members will be populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- New Members Section -->
+            <div id="newMembers" class="section">
+                <div class="header">
+                    <h1>New Members Tracking</h1>
+                    <button class="btn btn-primary" id="addNewMemberBtn">Add New Member</button>
+                </div>
+                
+                <div class="table-container">
+                    <div class="table-header">
+                        <h3>New Members</h3>
+                        <div>
+                            <input type="text" id="newMemberSearch" class="form-control" placeholder="Search new members..." style="width: 200px; display: inline-block;">
+                        </div>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>Date of Salvation</th>
+                                <th>Baptism Date</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="newMembersTableBody">
+                            <!-- New members will be populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Events Section -->
+            <div id="events" class="section">
+                <div class="header">
+                    <h1>Event Management</h1>
+                    <button class="btn btn-primary" id="addEventBtn2">Add New Event</button>
+                </div>
+                
+                <div class="table-container">
+                    <div class="table-header">
+                        <h3>All Events</h3>
+                        <div>
+                            <input type="text" id="eventSearch" class="form-control" placeholder="Search events..." style="width: 200px; display: inline-block;">
+                        </div>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Event Name</th>
+                                <th>Date</th>
+                                <th>Time</th>
+                                <th>Location</th>
+                                <th>Description</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="allEventsTableBody">
+                            <!-- All events will be populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Groups Section -->
+            <div id="groups" class="section">
+                <div class="header">
+                    <h1>Group Management</h1>
+                </div>
+                
+                <div class="dashboard-cards">
+                    <div class="card" data-group="youth">
+                        <div class="card-header">
+                            <div class="card-icon members">
+                                <i class="fas fa-user-friends"></i>
+                            </div>
+                            <div>
+                                <h3 id="youthCount">0</h3>
+                                <p>Youth Group</p>
+                            </div>
+                        </div>
+                        <p>Manage youth group members</p>
+                    </div>
+                    
+                    <div class="card" data-group="married">
+                        <div class="card-header">
+                            <div class="card-icon donors">
+                                <i class="fas fa-user-friends"></i>
+                            </div>
+                            <div>
+                                <h3 id="marriedCount">0</h3>
+                                <p>Married Group</p>
+                            </div>
+                        </div>
+                        <p>Manage married group members</p>
+                    </div>
+                    
+                    <div class="card" data-group="singles">
+                        <div class="card-header">
+                            <div class="card-icon events">
+                                <i class="fas fa-user-friends"></i>
+                            </div>
+                            <div>
+                                <h3 id="singlesCount">0</h3>
+                                <p>Singles Group</p>
+                            </div>
+                        </div>
+                        <p>Manage singles group members</p>
+                    </div>
+                </div>
+                
+                <div class="table-container">
+                    <div class="table-header">
+                        <h3 id="groupTableTitle">Youth Group Members</h3>
+                        <div>
+                            <select id="groupSelector" class="form-control" style="width: 200px; display: inline-block;">
+                                <option value="youth">Youth Group</option>
+                                <option value="married">Married Group</option>
+                                <option value="singles">Singles Group</option>
+                            </select>
+                        </div>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>Join Date</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="groupsTableBody">
+                            <!-- Group members will be populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Donors Section -->
+            <div id="donors" class="section">
+                <div class="header">
+                    <h1>Donor Management</h1>
+                    <button class="btn btn-primary" id="addDonorBtn">Add New Donor</button>
+                </div>
+                
+                <div class="table-container">
+                    <div class="table-header">
+                        <h3>All Donors</h3>
+                        <div>
+                            <input type="text" id="donorSearch" class="form-control" placeholder="Search donors..." style="width: 200px; display: inline-block;">
+                        </div>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>Total Donations</th>
+                                <th>Last Donation</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="donorsTableBody">
+                            <!-- Donors will be populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Finance Section -->
+            <div id="finance" class="section">
+                <div class="header">
+                    <h1>Finance Management</h1>
+                    <div>
+                        <button class="btn btn-primary" id="addFinanceBtn">Add Sunday Collection</button>
+                        <button class="btn btn-success" id="auditBtn">Monthly Audit</button>
+                    </div>
+                </div>
+                
+                <div class="finance-summary">
+                    <div class="finance-card">
+                        <h4>Total Tithes</h4>
+                        <div class="amount" id="totalTithes">$0.00</div>
+                    </div>
+                    <div class="finance-card">
+                        <h4>Total Offerings</h4>
+                        <div class="amount" id="totalOfferings">$0.00</div>
+                    </div>
+                    <div class="finance-card">
+                        <h4>Total Donations</h4>
+                        <div class="amount" id="totalDonations">$0.00</div>
+                    </div>
+                    <div class="finance-card">
+                        <h4>Total Balance</h4>
+                        <div class="amount" id="totalBalance">$0.00</div>
+                    </div>
+                </div>
+                
+                <div class="table-container">
+                    <div class="table-header">
+                        <h3>Sunday Collections</h3>
+                        <div>
+                            <input type="text" id="financeSearch" class="form-control" placeholder="Search collections..." style="width: 200px; display: inline-block;">
+                        </div>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Tithes</th>
+                                <th>Offerings</th>
+                                <th>Donations</th>
+                                <th>Total</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="financeTableBody">
+                            <!-- Finance records will be populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="table-container" id="auditSection" style="display: none;">
+                    <div class="table-header">
+                        <h3>Monthly Audit</h3>
+                        <div>
+                            <select id="auditMonth" class="form-control" style="width: 200px; display: inline-block;">
+                                <option value="1">January</option>
+                                <option value="2">February</option>
+                                <option value="3">March</option>
+                                <option value="4">April</option>
+                                <option value="5">May</option>
+                                <option value="6">June</option>
+                                <option value="7">July</option>
+                                <option value="8">August</option>
+                                <option value="9">September</option>
+                                <option value="10">October</option>
+                                <option value="11">November</option>
+                                <option value="12">December</option>
+                            </select>
+                            <select id="auditYear" class="form-control" style="width: 150px; display: inline-block; margin-left: 10px;">
+                                <!-- Years will be populated by JavaScript -->
+                            </select>
+                        </div>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Tithes</th>
+                                <th>Offerings</th>
+                                <th>Donations</th>
+                                <th>Total</th>
+                            </tr>
+                        </thead>
+                        <tbody id="auditTableBody">
+                            <!-- Audit records will be populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Children's Church Section -->
+            <div id="children" class="section">
+                <div class="header">
+                    <h1>Children's Church</h1>
+                    <button class="btn btn-primary" id="addChildBtn">Add Child</button>
+                </div>
+                
+                <div class="table-container">
+                    <div class="table-header">
+                        <h3>Registered Children</h3>
+                        <div>
+                            <input type="text" id="childSearch" class="form-control" placeholder="Search children..." style="width: 200px; display: inline-block;">
+                        </div>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Age</th>
+                                <th>Parent/Guardian</th>
+                                <th>Contact</th>
+                                <th>Allergies/Medical</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="childrenTableBody">
+                            <!-- Children will be populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Pastor Profile Section -->
+            <div id="pastor" class="section">
+                <div class="header">
+                    <h1>Pastor Profile</h1>
+                    <button class="btn btn-primary" id="editPastorBtn">Edit Profile</button>
+                </div>
+                
+                <div class="form-container">
+                    <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 30px;">
+                        <div style="text-align: center;">
+                            <img src="https://i.pravatar.cc/150?img=32" alt="Pastor" style="width: 200px; height: 200px; border-radius: 50%; object-fit: cover; margin-bottom: 20px;">
+                            <h3 id="pastorName">Pastor John Smith</h3>
+                            <p id="pastorTitle">Senior Pastor</p>
+                        </div>
+                        <div>
+                            <div class="form-group">
+                                <label for="pastorFullName">Full Name</label>
+                                <input type="text" id="pastorFullName" class="form-control" value="Pastor John Smith" readonly>
+                            </div>
+                            <div class="form-group">
+                                <label for="pastorEmail">Email</label>
+                                <input type="email" id="pastorEmail" class="form-control" value="pastor.john@goodwillglories.org" readonly>
+                            </div>
+                            <div class="form-group">
+                                <label for="pastorPhone">Phone</label>
+                                <input type="tel" id="pastorPhone" class="form-control" value="(555) 123-4567" readonly>
+                            </div>
+                            <div class="form-group">
+                                <label for="pastorAddress">Address</label>
+                                <input type="text" id="pastorAddress" class="form-control" value="123 Church Street, City, State 12345" readonly>
+                            </div>
+                            <div class="form-group">
+                                <label for="pastorBio">Biography</label>
+                                <textarea id="pastorBio" class="form-control" rows="5" readonly>Pastor John Smith has been serving at Goodwill Glories Church for over 10 years. He is passionate about community outreach and spiritual growth.</textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modals -->
+    <!-- Add Member Modal -->
+    <div id="addMemberModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="memberModalTitle">Add New Member</h3>
+                <button class="close-btn">&times;</button>
+            </div>
+            <form id="memberForm">
+                <input type="hidden" id="memberId">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                    <div class="form-group">
+                        <label for="firstName">First Name</label>
+                        <input type="text" id="firstName" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="lastName">Last Name</label>
+                        <input type="text" id="lastName" class="form-control" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="phone">Phone</label>
+                    <input type="tel" id="phone" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label for="address">Address</label>
+                    <input type="text" id="address" class="form-control">
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                    <div class="form-group">
+                        <label for="joinDate">Join Date</label>
+                        <input type="date" id="joinDate" class="form-control">
+                    </div>
+                    <div class="form-group">
+                        <label for="group">Group</label>
+                        <select id="group" class="form-control">
+                            <option value="youth">Youth</option>
+                            <option value="married">Married</option>
+                            <option value="singles">Singles</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group" style="margin-top: 20px; text-align: right;">
+                    <button type="button" class="btn btn-danger close-modal">Cancel</button>
+                    <button type="submit" class="btn btn-success">Save Member</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add Event Modal -->
+    <div id="addEventModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="eventModalTitle">Add New Event</h3>
+                <button class="close-btn">&times;</button>
+            </div>
+            <form id="eventForm">
+                <input type="hidden" id="eventId">
+                <div class="form-group">
+                    <label for="eventName">Event Name</label>
+                    <input type="text" id="eventName" class="form-control" required>
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                    <div class="form-group">
+                        <label for="eventDate">Date</label>
+                        <input type="date" id="eventDate" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="eventTime">Time</label>
+                        <input type="time" id="eventTime" class="form-control" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="eventLocation">Location</label>
+                    <input type="text" id="eventLocation" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="eventDescription">Description</label>
+                    <textarea id="eventDescription" class="form-control" rows="3"></textarea>
+                </div>
+                <div class="form-group" style="margin-top: 20px; text-align: right;">
+                    <button type="button" class="btn btn-danger close-modal">Cancel</button>
+                    <button type="submit" class="btn btn-success">Save Event</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add Finance Modal -->
+    <div id="addFinanceModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add Sunday Collection</h3>
+                <button class="close-btn">&times;</button>
+            </div>
+            <form id="financeForm">
+                <input type="hidden" id="financeId">
+                <div class="form-group">
+                    <label for="collectionDate">Date</label>
+                    <input type="date" id="collectionDate" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="tithes">Tithes ($)</label>
+                    <input type="number" id="tithes" class="form-control" step="0.01" min="0" required>
+                </div>
+                <div class="form-group">
+                    <label for="offerings">Offerings ($)</label>
+                    <input type="number" id="offerings" class="form-control" step="0.01" min="0" required>
+                </div>
+                <div class="form-group">
+                    <label for="donations">Donations ($)</label>
+                    <input type="number" id="donations" class="form-control" step="0.01" min="0" required>
+                </div>
+                <div class="form-group" style="margin-top: 20px; text-align: right;">
+                    <button type="button" class="btn btn-danger close-modal">Cancel</button>
+                    <button type="submit" class="btn btn-success">Save Collection</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add Child Modal -->
+    <div id="addChildModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="childModalTitle">Add Child</h3>
+                <button class="close-btn">&times;</button>
+            </div>
+            <form id="childForm">
+                <input type="hidden" id="childId">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                    <div class="form-group">
+                        <label for="childFirstName">First Name</label>
+                        <input type="text" id="childFirstName" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="childLastName">Last Name</label>
+                        <input type="text" id="childLastName" class="form-control" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="childAge">Age</label>
+                    <input type="number" id="childAge" class="form-control" min="0" max="12" required>
+                </div>
+                <div class="form-group">
+                    <label for="childParent">Parent/Guardian</label>
+                    <input type="text" id="childParent" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="childContact">Contact</label>
+                    <input type="text" id="childContact" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="childMedical">Allergies/Medical Information</label>
+                    <textarea id="childMedical" class="form-control" rows="3"></textarea>
+                </div>
+                <div class="form-group" style="margin-top: 20px; text-align: right;">
+                    <button type="button" class="btn btn-danger close-modal">Cancel</button>
+                    <button type="submit" class="btn btn-success">Save Child</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Edit Pastor Modal -->
+    <div id="editPastorModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Edit Pastor Profile</h3>
+                <button class="close-btn">&times;</button>
+            </div>
+            <form id="pastorForm">
+                <div class="form-group">
+                    <label for="editPastorName">Full Name</label>
+                    <input type="text" id="editPastorName" class="form-control" value="Pastor John Smith" required>
+                </div>
+                <div class="form-group">
+                    <label for="editPastorTitle">Title</label>
+                    <input type="text" id="editPastorTitle" class="form-control" value="Senior Pastor" required>
+                </div>
+                <div class="form-group">
+                    <label for="editPastorEmail">Email</label>
+                    <input type="email" id="editPastorEmail" class="form-control" value="pastor.john@goodwillglories.org" required>
+                </div>
+                <div class="form-group">
+                    <label for="editPastorPhone">Phone</label>
+                    <input type="tel" id="editPastorPhone" class="form-control" value="(555) 123-4567" required>
+                </div>
+                <div class="form-group">
+                    <label for="editPastorAddress">Address</label>
+                    <input type="text" id="editPastorAddress" class="form-control" value="123 Church Street, City, State 12345" required>
+                </div>
+                <div class="form-group">
+                    <label for="editPastorBio">Biography</label>
+                    <textarea id="editPastorBio" class="form-control" rows="5" required>Pastor John Smith has been serving at Goodwill Glories Church for over 10 years. He is passionate about community outreach and spiritual growth.</textarea>
+                </div>
+                <div class="form-group" style="margin-top: 20px; text-align: right;">
+                    <button type="button" class="btn btn-danger close-modal">Cancel</button>
+                    <button type="submit" class="btn btn-success">Save Profile</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Data storage
+        let members = JSON.parse(localStorage.getItem('members')) || [];
+        let events = JSON.parse(localStorage.getItem('events')) || [];
+        let finances = JSON.parse(localStorage.getItem('finances')) || [];
+        let children = JSON.parse(localStorage.getItem('children')) || [];
+        let pastor = JSON.parse(localStorage.getItem('pastor')) || {
+            name: "Pastor John Smith",
+            title: "Senior Pastor",
+            email: "pastor.john@goodwillglories.org",
+            phone: "(555) 123-4567",
+            address: "123 Church Street, City, State 12345",
+            bio: "Pastor John Smith has been serving at Goodwill Glories Church for over 10 years. He is passionate about community outreach and spiritual growth."
+        };
+
+        // Initialize the application
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check if user is logged in
+            if (localStorage.getItem('loggedIn') !== 'true') {
+                document.getElementById('loginPage').style.display = 'flex';
+                document.getElementById('app').style.display = 'none';
+            } else {
+                document.getElementById('loginPage').style.display = 'none';
+                document.getElementById('app').style.display = 'flex';
+                initializeApp();
+            }
+
+            // Login form handler
+            document.getElementById('loginForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                const username = document.getElementById('username').value;
+                const password = document.getElementById('password').value;
+                
+                // Simple authentication (in a real app, this would be more secure)
+                if (username === 'admin' && password === 'church123') {
+                    localStorage.setItem('loggedIn', 'true');
+                    document.getElementById('loginPage').style.display = 'none';
+                    document.getElementById('app').style.display = 'flex';
+                    initializeApp();
+                } else {
+                    alert('Invalid credentials. Try admin / church123');
+                }
+            });
+
+            // Logout button
+            document.getElementById('logoutBtn').addEventListener('click', function() {
+                localStorage.removeItem('loggedIn');
+                document.getElementById('loginPage').style.display = 'flex';
+                document.getElementById('app').style.display = 'none';
+            });
+
+            // Initialize the app
+            function initializeApp() {
+                // Load data from localStorage
+                loadMembers();
+                loadEvents();
+                loadFinances();
+                loadChildren();
+                loadPastor();
+                
+                // Set up navigation
+                setupNavigation();
+                
+                // Set up modals
+                setupModals();
+                
+                // Set up forms
+                setupForms();
+                
+                // Set up search functionality
+                setupSearch();
+                
+                // Set up dashboard cards navigation
+                setupDashboardCards();
+                
+                // Initialize audit section
+                initializeAudit();
+            }
+
+            // Load members data
+            function loadMembers() {
+                const membersTableBody = document.getElementById('membersTableBody');
+                const allMembersTableBody = document.getElementById('allMembersTableBody');
+                const newMembersTableBody = document.getElementById('newMembersTableBody');
+                
+                // Clear tables
+                membersTableBody.innerHTML = '';
+                allMembersTableBody.innerHTML = '';
+                newMembersTableBody.innerHTML = '';
+                
+                // Populate tables
+                members.forEach(member => {
+                    const row = createMemberRow(member);
+                    membersTableBody.appendChild(row.cloneNode(true));
+                    allMembersTableBody.appendChild(row.cloneNode(true));
+                    
+                    // For new members (joined in the last 30 days)
+                    const joinDate = new Date(member.joinDate);
+                    const thirtyDaysAgo = new Date();
+                    thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
+                    
+                    if (joinDate > thirtyDaysAgo) {
+                        const newMemberRow = createNewMemberRow(member);
+                        newMembersTableBody.appendChild(newMemberRow);
+                    }
+                });
+                
+                // Update counts
+                document.getElementById('totalMembers').textContent = members.length;
+                
+                // Update group counts
+                updateGroupCounts();
+            }
+
+            // Create member row
+            function createMemberRow(member) {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${member.firstName} ${member.lastName}</td>
+                    <td>${member.email}</td>
+                    <td>${member.phone}</td>
+                    <td>${formatDate(member.joinDate)}</td>
+                    <td>${capitalizeFirstLetter(member.group)}</td>
+                    <td class="action-buttons">
+                        <button class="action-btn edit-btn" data-id="${member.id}">Edit</button>
+                        <button class="action-btn delete-btn" data-id="${member.id}">Delete</button>
+                    </td>
+                `;
+                
+                // Add event listeners to buttons
+                row.querySelector('.edit-btn').addEventListener('click', () => editMember(member.id));
+                row.querySelector('.delete-btn').addEventListener('click', () => deleteMember(member.id));
+                
+                return row;
+            }
+
+            // Create new member row
+            function createNewMemberRow(member) {
+                const row = document.createElement('tr');
+                const salvationDate = new Date(member.joinDate);
+                salvationDate.setDate(salvationDate.getDate() + 7); // Example: salvation date is 7 days after join
+                
+                row.innerHTML = `
+                    <td>${member.firstName} ${member.lastName}</td>
+                    <td>${member.email}</td>
+                    <td>${member.phone}</td>
+                    <td>${formatDate(salvationDate)}</td>
+                    <td>${formatDate(new Date(salvationDate.getTime() + 14 * 24 * 60 * 60 * 1000))}</td>
+                    <td class="action-buttons">
+                        <button class="action-btn edit-btn" data-id="${member.id}">Edit</button>
+                        <button class="action-btn delete-btn" data-id="${member.id}">Delete</button>
+                    </td>
+                `;
+                
+                return row;
+            }
+
+            // Load events data
+            function loadEvents() {
+                const eventsTableBody = document.getElementById('eventsTableBody');
+                const allEventsTableBody = document.getElementById('allEventsTableBody');
+                
+                // Clear tables
+                eventsTableBody.innerHTML = '';
+                allEventsTableBody.innerHTML = '';
+                
+                // Sort events by date (upcoming first)
+                const sortedEvents = [...events].sort((a, b) => new Date(a.date) - new Date(b.date));
+                
+                // Populate tables
+                sortedEvents.forEach(event => {
+                    const row = createEventRow(event);
+                    eventsTableBody.appendChild(row.cloneNode(true));
+                    allEventsTableBody.appendChild(row.cloneNode(true));
+                });
+                
+                // Update count
+                document.getElementById('totalEvents').textContent = events.length;
+            }
+
+            // Create event row
+            function createEventRow(event) {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${event.name}</td>
+                    <td>${formatDate(event.date)}</td>
+                    <td>${event.time}</td>
+                    <td>${event.location}</td>
+                    <td>${event.description || '-'}</td>
+                    <td class="action-buttons">
+                        <button class="action-btn edit-btn" data-id="${event.id}">Edit</button>
+                        <button class="action-btn delete-btn" data-id="${event.id}">Delete</button>
+                    </td>
+                `;
+                
+                // Add event listeners to buttons
+                row.querySelector('.edit-btn').addEventListener('click', () => editEvent(event.id));
+                row.querySelector('.delete-btn').addEventListener('click', () => deleteEvent(event.id));
+                
+                return row;
+            }
+
+            // Load finances data
+            function loadFinances() {
+                const financeTableBody = document.getElementById('financeTableBody');
+                
+                // Clear table
+                financeTableBody.innerHTML = '';
+                
+                // Sort finances by date (most recent first)
+                const sortedFinances = [...finances].sort((a, b) => new Date(b.date) - new Date(a.date));
+                
+                // Populate table
+                sortedFinances.forEach(finance => {
+                    const row = document.createElement('tr');
+                    const total = parseFloat(finance.tithes) + parseFloat(finance.offerings) + parseFloat(finance.donations);
+                    
+                    row.innerHTML = `
+                        <td>${formatDate(finance.date)}</td>
+                        <td>$${parseFloat(finance.tithes).toFixed(2)}</td>
+                        <td>$${parseFloat(finance.offerings).toFixed(2)}</td>
+                        <td>$${parseFloat(finance.donations).toFixed(2)}</td>
+                        <td>$${total.toFixed(2)}</td>
+                        <td class="action-buttons">
+                            <button class="action-btn edit-btn" data-id="${finance.id}">Edit</button>
+                            <button class="action-btn delete-btn" data-id="${finance.id}">Delete</button>
+                        </td>
+                    `;
+                    
+                    // Add event listeners to buttons
+                    row.querySelector('.edit-btn').addEventListener('click', () => editFinance(finance.id));
+                    row.querySelector('.delete-btn').addEventListener('click', () => deleteFinance(finance.id));
+                    
+                    financeTableBody.appendChild(row);
+                });
+                
+                // Update finance summary
+                updateFinanceSummary();
+            }
+
+            // Update finance summary
+            function updateFinanceSummary() {
+                let totalTithes = 0;
+                let totalOfferings = 0;
+                let totalDonations = 0;
+                
+                finances.forEach(finance => {
+                    totalTithes += parseFloat(finance.tithes);
+                    totalOfferings += parseFloat(finance.offerings);
+                    totalDonations += parseFloat(finance.donations);
+                });
+                
+                const totalBalance = totalTithes + totalOfferings + totalDonations;
+                
+                document.getElementById('totalTithes').textContent = `$${totalTithes.toFixed(2)}`;
+                document.getElementById('totalOfferings').textContent = `$${totalOfferings.toFixed(2)}`;
+                document.getElementById('totalDonations').textContent = `$${totalDonations.toFixed(2)}`;
+                document.getElementById('totalBalance').textContent = `$${totalBalance.toFixed(2)}`;
+                document.getElementById('totalFinance').textContent = `$${totalBalance.toFixed(2)}`;
+            }
+
+            // Load children data
+            function loadChildren() {
+                const childrenTableBody = document.getElementById('childrenTableBody');
+                
+                // Clear table
+                childrenTableBody.innerHTML = '';
+                
+                // Populate table
+                children.forEach(child => {
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td>${child.firstName} ${child.lastName}</td>
+                        <td>${child.age}</td>
+                        <td>${child.parent}</td>
+                        <td>${child.contact}</td>
+                        <td>${child.medical || 'None'}</td>
+                        <td class="action-buttons">
+                            <button class="action-btn edit-btn" data-id="${child.id}">Edit</button>
+                            <button class="action-btn delete-btn" data-id="${child.id}">Delete</button>
+                        </td>
+                    `;
+                    
+                    // Add event listeners to buttons
+                    row.querySelector('.edit-btn').addEventListener('click', () => editChild(child.id));
+                    row.querySelector('.delete-btn').addEventListener('click', () => deleteChild(child.id));
+                    
+                    childrenTableBody.appendChild(row);
+                });
+                
+                // Update count
+                document.getElementById('totalChildren').textContent = children.length;
+            }
+
+            // Load pastor data
+            function loadPastor() {
+                document.getElementById('pastorName').textContent = pastor.name;
+                document.getElementById('pastorTitle').textContent = pastor.title;
+                document.getElementById('pastorFullName').value = pastor.name;
+                document.getElementById('pastorEmail').value = pastor.email;
+                document.getElementById('pastorPhone').value = pastor.phone;
+                document.getElementById('pastorAddress').value = pastor.address;
+                document.getElementById('pastorBio').value = pastor.bio;
+            }
+
+            // Set up navigation
+            function setupNavigation() {
+                const menuItems = document.querySelectorAll('.sidebar-menu li');
+                
+                menuItems.forEach(item => {
+                    item.addEventListener('click', function() {
+                        if (this.dataset.section) {
+                            // Remove active class from all items
+                            menuItems.forEach(i => i.classList.remove('active'));
+                            
+                            // Add active class to clicked item
+                            this.classList.add('active');
+                            
+                            // Hide all sections
+                            document.querySelectorAll('.section').forEach(section => {
+                                section.classList.remove('active');
+                            });
+                            
+                            // Show selected section
+                            document.getElementById(this.dataset.section).classList.add('active');
+                        }
+                    });
+                });
+            }
+
+            // Set up modals
+            function setupModals() {
+                // Close modals when clicking X or cancel button
+                document.querySelectorAll('.close-btn, .close-modal').forEach(button => {
+                    button.addEventListener('click', function() {
+                        document.querySelectorAll('.modal').forEach(modal => {
+                            modal.style.display = 'none';
+                        });
+                    });
+                });
+                
+                // Close modals when clicking outside
+                document.querySelectorAll('.modal').forEach(modal => {
+                    modal.addEventListener('click', function(e) {
+                        if (e.target === this) {
+                            this.style.display = 'none';
+                        }
+                    });
+                });
+                
+                // Add member buttons
+                document.getElementById('addMemberBtn').addEventListener('click', () => openAddMemberModal());
+                document.getElementById('addMemberBtn2').addEventListener('click', () => openAddMemberModal());
+                document.getElementById('addNewMemberBtn').addEventListener('click', () => openAddMemberModal());
+                
+                // Add event buttons
+                document.getElementById('addEventBtn').addEventListener('click', () => openAddEventModal());
+                document.getElementById('addEventBtn2').addEventListener('click', () => openAddEventModal());
+                
+                // Add finance button
+                document.getElementById('addFinanceBtn').addEventListener('click', () => openAddFinanceModal());
+                
+                // Add child button
+                document.getElementById('addChildBtn').addEventListener('click', () => openAddChildModal());
+                
+                // Edit pastor button
+                document.getElementById('editPastorBtn').addEventListener('click', () => openEditPastorModal());
+                
+                // Audit button
+                document.getElementById('auditBtn').addEventListener('click', () => toggleAuditSection());
+            }
+
+            // Set up forms
+            function setupForms() {
+                // Member form
+                document.getElementById('memberForm').addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    saveMember();
+                });
+                
+                // Event form
+                document.getElementById('eventForm').addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    saveEvent();
+                });
+                
+                // Finance form
+                document.getElementById('financeForm').addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    saveFinance();
+                });
+                
+                // Child form
+                document.getElementById('childForm').addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    saveChild();
+                });
+                
+                // Pastor form
+                document.getElementById('pastorForm').addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    savePastor();
+                });
+            }
+
+            // Set up search functionality
+            function setupSearch() {
+                // Member search
+                document.getElementById('memberSearch').addEventListener('input', function() {
+                    filterTable('allMembersTableBody', this.value.toLowerCase());
+                });
+                
+                // Event search
+                document.getElementById('eventSearch').addEventListener('input', function() {
+                    filterTable('allEventsTableBody', this.value.toLowerCase());
+                });
+                
+                // Finance search
+                document.getElementById('financeSearch').addEventListener('input', function() {
+                    filterTable('financeTableBody', this.value.toLowerCase());
+                });
+                
+                // Child search
+                document.getElementById('childSearch').addEventListener('input', function() {
+                    filterTable('childrenTableBody', this.value.toLowerCase());
+                });
+                
+                // New member search
+                document.getElementById('newMemberSearch').addEventListener('input', function() {
+                    filterTable('newMembersTableBody', this.value.toLowerCase());
+                });
+            }
+
+            // Set up dashboard cards navigation
+            function setupDashboardCards() {
+                document.querySelectorAll('.dashboard-cards .card').forEach(card => {
+                    card.addEventListener('click', function() {
+                        const section = this.dataset.section;
+                        if (section) {
+                            // Update sidebar
+                            document.querySelectorAll('.sidebar-menu li').forEach(item => {
+                                item.classList.remove('active');
+                                if (item.dataset.section === section) {
+                                    item.classList.add('active');
+                                }
+                            });
+                            
+                            // Show section
+                            document.querySelectorAll('.section').forEach(s => {
+                                s.classList.remove('active');
+                            });
+                            document.getElementById(section).classList.add('active');
+                        }
+                    });
+                });
+            }
+
+            // Initialize audit section
+            function initializeAudit() {
+                // Populate years (current year and previous 5 years)
+                const yearSelect = document.getElementById('auditYear');
+                const currentYear = new Date().getFullYear();
+                
+                for (let i = currentYear; i >= currentYear - 5; i--) {
+                    const option = document.createElement('option');
+                    option.value = i;
+                    option.textContent = i;
+                    yearSelect.appendChild(option);
+                }
+                
+                // Set current month and year
+                const currentMonth = new Date().getMonth() + 1;
+                document.getElementById('auditMonth').value = currentMonth;
+                yearSelect.value = currentYear;
+                
+                // Update audit table when month or year changes
+                document.getElementById('auditMonth').addEventListener('change', updateAuditTable);
+                yearSelect.addEventListener('change', updateAuditTable);
+                
+                // Initial update
+                updateAuditTable();
+            }
+
+            // Update audit table
+            function updateAuditTable() {
+                const month = parseInt(document.getElementById('auditMonth').value);
+                const year = parseInt(document.getElementById('auditYear').value);
+                const auditTableBody = document.getElementById('auditTableBody');
+                
+                // Clear table
+                auditTableBody.innerHTML = '';
+                
+                // Filter finances by selected month and year
+                const filteredFinances = finances.filter(finance => {
+                    const financeDate = new Date(finance.date);
+                    return financeDate.getMonth() + 1 === month && financeDate.getFullYear() === year;
+                });
+                
+                // Populate table
+                filteredFinances.forEach(finance => {
+                    const row = document.createElement('tr');
+                    const total = parseFloat(finance.tithes) + parseFloat(finance.offerings) + parseFloat(finance.donations);
+                    
+                    row.innerHTML = `
+                        <td>${formatDate(finance.date)}</td>
+                        <td>$${parseFloat(finance.tithes).toFixed(2)}</td>
+                        <td>$${parseFloat(finance.offerings).toFixed(2)}</td>
+                        <td>$${parseFloat(finance.donations).toFixed(2)}</td>
+                        <td>$${total.toFixed(2)}</td>
+                    `;
+                    
+                    auditTableBody.appendChild(row);
+                });
+                
+                // If no records, show message
+                if (filteredFinances.length === 0) {
+                    const row = document.createElement('tr');
+                    row.innerHTML = `<td colspan="5" style="text-align: center;">No records found for selected month</td>`;
+                    auditTableBody.appendChild(row);
+                }
+            }
+
+            // Toggle audit section
+            function toggleAuditSection() {
+                const auditSection = document.getElementById('auditSection');
+                if (auditSection.style.display === 'none') {
+                    auditSection.style.display = 'block';
+                    updateAuditTable();
+                } else {
+                    auditSection.style.display = 'none';
+                }
+            }
+
+            // Open add member modal
+            function openAddMemberModal() {
+                document.getElementById('memberModalTitle').textContent = 'Add New Member';
+                document.getElementById('memberForm').reset();
+                document.getElementById('memberId').value = '';
+                document.getElementById('addMemberModal').style.display = 'flex';
+            }
+
+            // Edit member
+            function editMember(id) {
+                const member = members.find(m => m.id === id);
+                if (member) {
+                    document.getElementById('memberModalTitle').textContent = 'Edit Member';
+                    document.getElementById('memberId').value = member.id;
+                    document.getElementById('firstName').value = member.firstName;
+                    document.getElementById('lastName').value = member.lastName;
+                    document.getElementById('email').value = member.email;
+                    document.getElementById('phone').value = member.phone;
+                    document.getElementById('address').value = member.address;
+                    document.getElementById('joinDate').value = member.joinDate;
+                    document.getElementById('group').value = member.group;
+                    document.getElementById('addMemberModal').style.display = 'flex';
+                }
+            }
+
+            // Save member
+            function saveMember() {
+                const id = document.getElementById('memberId').value;
+                const memberData = {
+                    firstName: document.getElementById('firstName').value,
+                    lastName: document.getElementById('lastName').value,
+                    email: document.getElementById('email').value,
+                    phone: document.getElementById('phone').value,
+                    address: document.getElementById('address').value,
+                    joinDate: document.getElementById('joinDate').value,
+                    group: document.getElementById('group').value
+                };
+                
+                if (id) {
+                    // Update existing member
+                    const index = members.findIndex(m => m.id === id);
+                    members[index] = { ...members[index], ...memberData };
+                } else {
+                    // Add new member
+                    memberData.id = Date.now().toString();
+                    members.push(memberData);
+                }
+                
+                // Save to localStorage
+                localStorage.setItem('members', JSON.stringify(members));
+                
+                // Reload data
+                loadMembers();
+                
+                // Close modal
+                document.getElementById('addMemberModal').style.display = 'none';
+                
+                // Show success message
+                alert('Member saved successfully!');
+            }
+
+            // Delete member
+            function deleteMember(id) {
+                if (confirm('Are you sure you want to delete this member?')) {
+                    members = members.filter(m => m.id !== id);
+                    localStorage.setItem('members', JSON.stringify(members));
+                    loadMembers();
+                    alert('Member deleted successfully!');
+                }
+            }
+
+            // Open add event modal
+            function openAddEventModal() {
+                document.getElementById('eventModalTitle').textContent = 'Add New Event';
+                document.getElementById('eventForm').reset();
+                document.getElementById('eventId').value = '';
+                document.getElementById('addEventModal').style.display = 'flex';
+            }
+
+            // Edit event
+            function editEvent(id) {
+                const event = events.find(e => e.id === id);
+                if (event) {
+                    document.getElementById('eventModalTitle').textContent = 'Edit Event';
+                    document.getElementById('eventId').value = event.id;
+                    document.getElementById('eventName').value = event.name;
+                    document.getElementById('eventDate').value = event.date;
+                    document.getElementById('eventTime').value = event.time;
+                    document.getElementById('eventLocation').value = event.location;
+                    document.getElementById('eventDescription').value = event.description || '';
+                    document.getElementById('addEventModal').style.display = 'flex';
+                }
+            }
+
+            // Save event
+            function saveEvent() {
+                const id = document.getElementById('eventId').value;
+                const eventData = {
+                    name: document.getElementById('eventName').value,
+                    date: document.getElementById('eventDate').value,
+                    time: document.getElementById('eventTime').value,
+                    location: document.getElementById('eventLocation').value,
+                    description: document.getElementById('eventDescription').value
+                };
+                
+                if (id) {
+                    // Update existing event
+                    const index = events.findIndex(e => e.id === id);
+                    events[index] = { ...events[index], ...eventData };
+                } else {
+                    // Add new event
+                    eventData.id = Date.now().toString();
+                    events.push(eventData);
+                }
+                
+                // Save to localStorage
+                localStorage.setItem('events', JSON.stringify(events));
+                
+                // Reload data
+                loadEvents();
+                
+                // Close modal
+                document.getElementById('addEventModal').style.display = 'none';
+                
+                // Show success message
+                alert('Event saved successfully!');
+            }
+
+            // Delete event
+            function deleteEvent(id) {
+                if (confirm('Are you sure you want to delete this event?')) {
+                    events = events.filter(e => e.id !== id);
+                    localStorage.setItem('events', JSON.stringify(events));
+                    loadEvents();
+                    alert('Event deleted successfully!');
+                }
+            }
+
+            // Open add finance modal
+            function openAddFinanceModal() {
+                document.getElementById('financeForm').reset();
+                document.getElementById('financeId').value = '';
+                document.getElementById('collectionDate').valueAsDate = new Date();
+                document.getElementById('addFinanceModal').style.display = 'flex';
+            }
+
+            // Edit finance
+            function editFinance(id) {
+                const finance = finances.find(f => f.id === id);
+                if (finance) {
+                    document.getElementById('financeId').value = finance.id;
+                    document.getElementById('collectionDate').value = finance.date;
+                    document.getElementById('tithes').value = finance.tithes;
+                    document.getElementById('offerings').value = finance.offerings;
+                    document.getElementById('donations').value = finance.donations;
+                    document.getElementById('addFinanceModal').style.display = 'flex';
+                }
+            }
+
+            // Save finance
+            function saveFinance() {
+                const id = document.getElementById('financeId').value;
+                const financeData = {
+                    date: document.getElementById('collectionDate').value,
+                    tithes: document.getElementById('tithes').value,
+                    offerings: document.getElementById('offerings').value,
+                    donations: document.getElementById('donations').value
+                };
+                
+                if (id) {
+                    // Update existing finance
+                    const index = finances.findIndex(f => f.id === id);
+                    finances[index] = { ...finances[index], ...financeData };
+                } else {
+                    // Add new finance
+                    financeData.id = Date.now().toString();
+                    finances.push(financeData);
+                }
+                
+                // Save to localStorage
+                localStorage.setItem('finances', JSON.stringify(finances));
+                
+                // Reload data
+                loadFinances();
+                
+                // Close modal
+                document.getElementById('addFinanceModal').style.display = 'none';
+                
+                // Show success message
+                alert('Finance record saved successfully!');
+            }
+
+            // Delete finance
+            function deleteFinance(id) {
+                if (confirm('Are you sure you want to delete this finance record?')) {
+                    finances = finances.filter(f => f.id !== id);
+                    localStorage.setItem('finances', JSON.stringify(finances));
+                    loadFinances();
+                    alert('Finance record deleted successfully!');
+                }
+            }
+
+            // Open add child modal
+            function openAddChildModal() {
+                document.getElementById('childModalTitle').textContent = 'Add Child';
+                document.getElementById('childForm').reset();
+                document.getElementById('childId').value = '';
+                document.getElementById('addChildModal').style.display = 'flex';
+            }
+
+            // Edit child
+            function editChild(id) {
+                const child = children.find(c => c.id === id);
+                if (child) {
+                    document.getElementById('childModalTitle').textContent = 'Edit Child';
+                    document.getElementById('childId').value = child.id;
+                    document.getElementById('childFirstName').value = child.firstName;
+                    document.getElementById('childLastName').value = child.lastName;
+                    document.getElementById('childAge').value = child.age;
+                    document.getElementById('childParent').value = child.parent;
+                    document.getElementById('childContact').value = child.contact;
+                    document.getElementById('childMedical').value = child.medical || '';
+                    document.getElementById('addChildModal').style.display = 'flex';
+                }
+            }
+
+            // Save child
+            function saveChild() {
+                const id = document.getElementById('childId').value;
+                const childData = {
+                    firstName: document.getElementById('childFirstName').value,
+                    lastName: document.getElementById('childLastName').value,
+                    age: document.getElementById('childAge').value,
+                    parent: document.getElementById('childParent').value,
+                    contact: document.getElementById('childContact').value,
+                    medical: document.getElementById('childMedical').value
+                };
+                
+                if (id) {
+                    // Update existing child
+                    const index = children.findIndex(c => c.id === id);
+                    children[index] = { ...children[index], ...childData };
+                } else {
+                    // Add new child
+                    childData.id = Date.now().toString();
+                    children.push(childData);
+                }
+                
+                // Save to localStorage
+                localStorage.setItem('children', JSON.stringify(children));
+                
+                // Reload data
+                loadChildren();
+                
+                // Close modal
+                document.getElementById('addChildModal').style.display = 'none';
+                
+                // Show success message
+                alert('Child saved successfully!');
+            }
+
+            // Delete child
+            function deleteChild(id) {
+                if (confirm('Are you sure you want to delete this child?')) {
+                    children = children.filter(c => c.id !== id);
+                    localStorage.setItem('children', JSON.stringify(children));
+                    loadChildren();
+                    alert('Child deleted successfully!');
+                }
+            }
+
+            // Open edit pastor modal
+            function openEditPastorModal() {
+                document.getElementById('editPastorName').value = pastor.name;
+                document.getElementById('editPastorTitle').value = pastor.title;
+                document.getElementById('editPastorEmail').value = pastor.email;
+                document.getElementById('editPastorPhone').value = pastor.phone;
+                document.getElementById('editPastorAddress').value = pastor.address;
+                document.getElementById('editPastorBio').value = pastor.bio;
+                document.getElementById('editPastorModal').style.display = 'flex';
+            }
+
+            // Save pastor
+            function savePastor() {
+                pastor = {
+                    name: document.getElementById('editPastorName').value,
+                    title: document.getElementById('editPastorTitle').value,
+                    email: document.getElementById('editPastorEmail').value,
+                    phone: document.getElementById('editPastorPhone').value,
+                    address: document.getElementById('editPastorAddress').value,
+                    bio: document.getElementById('editPastorBio').value
+                };
+                
+                // Save to localStorage
+                localStorage.setItem('pastor', JSON.stringify(pastor));
+                
+                // Reload data
+                loadPastor();
+                
+                // Close modal
+                document.getElementById('editPastorModal').style.display = 'none';
+                
+                // Show success message
+                alert('Pastor profile updated successfully!');
+            }
+
+            // Update group counts
+            function updateGroupCounts() {
+                const youthCount = members.filter(m => m.group === 'youth').length;
+                const marriedCount = members.filter(m => m.group === 'married').length;
+                const singlesCount = members.filter(m => m.group === 'singles').length;
+                
+                document.getElementById('youthCount').textContent = youthCount;
+                document.getElementById('marriedCount').textContent = marriedCount;
+                document.getElementById('singlesCount').textContent = singlesCount;
+                
+                // Update groups table when group selector changes
+                document.getElementById('groupSelector').addEventListener('change', function() {
+                    updateGroupsTable(this.value);
+                });
+                
+                // Initial update
+                updateGroupsTable('youth');
+            }
+
+            // Update groups table
+            function updateGroupsTable(group) {
+                const groupsTableBody = document.getElementById('groupsTableBody');
+                const groupTableTitle = document.getElementById('groupTableTitle');
+                
+                // Clear table
+                groupsTableBody.innerHTML = '';
+                
+                // Set title
+                groupTableTitle.textContent = `${capitalizeFirstLetter(group)} Group Members`;
+                
+                // Filter members by group
+                const groupMembers = members.filter(m => m.group === group);
+                
+                // Populate table
+                groupMembers.forEach(member => {
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td>${member.firstName} ${member.lastName}</td>
+                        <td>${member.email}</td>
+                        <td>${member.phone}</td>
+                        <td>${formatDate(member.joinDate)}</td>
+                        <td class="action-buttons">
+                            <button class="action-btn edit-btn" data-id="${member.id}">Edit</button>
+                            <button class="action-btn delete-btn" data-id="${member.id}">Delete</button>
+                        </td>
+                    `;
+                    
+                    // Add event listeners to buttons
+                    row.querySelector('.edit-btn').addEventListener('click', () => editMember(member.id));
+                    row.querySelector('.delete-btn').addEventListener('click', () => deleteMember(member.id));
+                    
+                    groupsTableBody.appendChild(row);
+                });
+            }
+
+            // Filter table rows
+            function filterTable(tableBodyId, searchText) {
+                const tableBody = document.getElementById(tableBodyId);
+                const rows = tableBody.getElementsByTagName('tr');
+                
+                for (let i = 0; i < rows.length; i++) {
+                    const row = rows[i];
+                    const text = row.textContent.toLowerCase();
+                    
+                    if (text.includes(searchText)) {
+                        row.style.display = '';
+                    } else {
+                        row.style.display = 'none';
+                    }
+                }
+            }
+
+            // Format date
+            function formatDate(dateString) {
+                const date = new Date(dateString);
+                return date.toLocaleDateString('en-US', { 
+                    year: 'numeric', 
+                    month: 'short', 
+                    day: 'numeric' 
+                });
+            }
+
+            // Capitalize first letter
+            function capitalizeFirstLetter(string) {
+                return string.charAt(0).toUpperCase() + string.slice(1);
+            }
+        });
+    </script>
+</body>
+</html>
